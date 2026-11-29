@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anonymous Social — Nobody knows you until 50 messages</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand">◈ ANONYMOUS <span>SOCIAL</span></div>
+  <div class="top-actions" id="top-actions" hidden>
+    <button class="btn ghost" id="nav-directory">People</button>
+    <button class="btn ghost" id="nav-chats">Chats <span class="badge" id="chat-badge" hidden></span></button>
+    <button class="btn ghost" id="nav-profile">My hidden identity</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- JOIN -->
+  <section id="view-join" class="panel" hidden>
+    <h1>Nobody knows you.<br><span class="neon">Until 50 messages.</span></h1>
+    <p class="lede">Join with a real name and bio — they stay locked away. Everyone else sees
+    you only as a codename, plus your age group and gender. Trade 50 messages with
+    someone and both of your real identities unlock to each other, at the same moment.</p>
+    <form id="join-form" class="form">
+      <label>Display name (hidden until reveal)
+        <input type="text" id="join-name" maxlength="40" required placeholder="e.g. Alex Rivers">
+      </label>
+      <label>Bio (hidden until reveal)
+        <textarea id="join-bio" maxlength="200" rows="3" placeholder="A line about you…"></textarea>
+      </label>
+      <fieldset>
+        <legend>Age group</legend>
+        <div class="chips" id="join-age">
+          <button type="button" data-value="13-17">13–17</button>
+          <button type="button" data-value="18-24">18–24</button>
+          <button type="button" data-value="25-34">25–34</button>
+          <button type="button" data-value="35+">35+</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Gender</legend>
+        <div class="chips" id="join-gender">
+          <button type="button" data-value="Female">Female</button>
+          <button type="button" data-value="Male">Male</button>
+          <button type="button" data-value="Non-binary">Non-binary</button>
+          <button type="button" data-value="Prefer not to say">Prefer not to say</button>
+        </div>
+      </fieldset>
+      <p class="error" id="join-error" hidden></p>
+      <button class="btn primary big" type="submit">Join anonymously</button>
+      <p class="fineprint">No account. No password. No email. Your persona lives only in this browser.</p>
+    </form>
+  </section>
+
+  <!-- DIRECTORY -->
+  <section id="view-directory" class="panel" hidden>
+    <h2>People <span class="muted" id="dir-age"></span></h2>
+    <p class="lede small">Only people in your age group appear here. Names and bios stay hidden until you trade 50 messages.</p>
+    <div class="grid" id="people-grid"></div>
+    <p class="empty" id="people-empty" hidden>No one else in your age group yet. Check back soon.</p>
+  </section>
+
+  <!-- CHATS LIST -->
+  <section id="view-chats" class="panel" hidden>
+    <h2>Your chats</h2>
+    <div id="chats-list" class="chat-list"></div>
+    <p class="empty" id="chats-empty" hidden>No chats yet. Say hi to someone from People.</p>
+  </section>
+
+  <!-- CHAT -->
+  <section id="view-chat" class="panel chat-panel" hidden>
+    <div class="chat-head">
+      <button class="btn ghost small" id="chat-back">← Back</button>
+      <div class="chat-who">
+        <div class="avatar" id="chat-avatar">?</div>
+        <div>
+          <div class="chat-name" id="chat-name">Stranger</div>
+          <div class="chat-sub" id="chat-sub"></div>
+        </div>
+      </div>
+      <div class="chat-tools">
+        <button class="btn ghost small" id="chat-report">Report</button>
+        <button class="btn danger small" id="chat-block">Block</button>
+      </div>
+    </div>
+    <div class="meter">
+      <div class="meter-fill" id="meter-fill"></div>
+      <span id="meter-label">0 / 50 messages</span>
+    </div>
+    <p class="reveal-note" id="reveal-note" hidden>🎉 Identities revealed — you can both see each other's real name and bio now.</p>
+    <div class="messages" id="messages"></div>
+    <form id="send-form" class="send-row">
+      <input type="text" id="send-input" maxlength="1000" placeholder="Say something…" autocomplete="off">
+      <button class="btn primary" type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="view-profile" class="panel" hidden>
+    <h2>My hidden identity</h2>
+    <p class="lede small">This is what unlocks to someone only after you trade 50 messages with them. No one can see it before then.</p>
+    <div class="identity-card">
+      <div class="avatar big" id="profile-avatar">?</div>
+      <div>
+        <div class="profile-codename" id="profile-codename"></div>
+        <div class="muted" id="profile-tags"></div>
+      </div>
+    </div>
+    <form id="profile-form" class="form">
+      <label>Display name
+        <input type="text" id="profile-name" maxlength="40" required>
+      </label>
+      <label>Bio
+        <textarea id="profile-bio" maxlength="200" rows="3"></textarea>
+      </label>
+      <p class="error" id="profile-error" hidden></p>
+      <p class="ok" id="profile-ok" hidden>Saved.</p>
+      <button class="btn primary" type="submit">Save identity</button>
+    </form>
+    <button class="btn ghost small" id="leave-btn">Leave (erase this persona from this browser)</button>
+  </section>
+</main>
+
+<footer class="foot">Anonymous Social — be kind, stay safe. Report anyone who breaks that.</footer>
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2"},"description":"Anonymous social app: strangers chat as codenames (age group + gender only) until 50 messages unlock their real identities.","engines":{"node":">=18"},"license":"All rights reserved","main":"server.js","name":"anonymous-social","scripts":{"start":"node server.js"},"version":"1.0.0"}
